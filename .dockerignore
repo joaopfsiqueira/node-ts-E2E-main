@@ -1,0 +1,44 @@
+# =============================================================================
+# DOCKERIGNORE - Arquivos ignorados no build do Docker
+# =============================================================================
+
+# Dependências
+node_modules
+npm-debug.log*
+
+# Build local
+dist
+
+# Ambiente
+.env
+.env.local
+.env.*.local
+
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Testes
+coverage
+*.spec.ts
+*.test.ts
+__tests__
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Documentação
+*.md
+LICENSE
+
+# Misc
+.DS_Store
+*.log
