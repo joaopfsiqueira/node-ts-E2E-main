@@ -71,24 +71,70 @@ npm run test:coverage # Executa com relatório de cobertura
 
 ---
 
+## Pré-requisitos
+
+Existem **duas formas** de executar o projeto. Escolha a que preferir:
+
+### Opção 1: Docker (Recomendado)
+
+Apenas o Docker precisa estar instalado. Não é necessário instalar Node.js, npm ou MongoDB.
+
+| Requisito | Versão Mínima | Download |
+|-----------|---------------|----------|
+| Docker | 20.10+ | [docker.com](https://www.docker.com/get-started) |
+| Docker Compose | 2.0+ | Incluído no Docker Desktop |
+
+> **Vantagem:** Ambiente isolado e reproduzível. Ideal para quem não quer configurar dependências localmente.
+
+### Opção 2: Execução Local
+
+Requer a instalação do Node.js e MongoDB na máquina.
+
+| Requisito | Versão Mínima | Download |
+|-----------|---------------|----------|
+| Node.js | 18.x ou superior | [nodejs.org](https://nodejs.org/) |
+| npm | 9.x ou superior | Incluído no Node.js |
+| MongoDB | 6.0+ | [mongodb.com](https://www.mongodb.com/try/download/community) |
+
+> **Vantagem:** Ideal para desenvolvimento, com hot-reload via nodemon.
+
+---
+
 ## Execução do Projeto
 
 ### Com Docker (Recomendado)
 
 ```bash
+# Subir todos os containers (app + MongoDB)
 docker-compose up -d
+
+# Verificar se está rodando
+curl http://localhost:3000/ping
+
+# Ver logs da aplicação
+docker-compose logs -f app
+
+# Parar os containers
+docker-compose down
 ```
 
-Isso inicia a aplicação na porta 3000 junto com o MongoDB.
+Isso inicia a aplicação na porta 3000 junto com o MongoDB automaticamente.
 
-### Localmente
+### Localmente (requer Node.js e MongoDB)
 
 ```bash
+# 1. Instalar dependências
 npm install
+
+# 2. Configurar variáveis de ambiente
+cp .env-sample .env
+# Edite o .env com a URI do seu MongoDB
+
+# 3. Iniciar em modo desenvolvimento (com hot-reload)
 npm run dev
 ```
 
-Requer MongoDB rodando localmente e variáveis de ambiente configuradas.
+Certifique-se de que o MongoDB está rodando localmente antes de iniciar a aplicação.
 
 ---
 
